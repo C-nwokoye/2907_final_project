@@ -1,10 +1,22 @@
 import json
+import os
 
-DATA_FOLDER = "data/"
+FOLDER_PATH = "data/"
+DEFAULT_FILE = "Nonogram_dataset_000.json"
 
-def load_data(filename=f"{DATA_FOLDER}Nonogram_dataset_000.json") -> dict:
-    with open(filename) as f:
-        return json.load(f)["data"]
+def load_data(filename="") -> dict:
+    
+    full_path = os.path.join(FOLDER_PATH, filename) if filename else ""
+
+    if os.path.isfile(full_path):
+        print(f"Opening {filename}")
+        with open(full_path) as f:
+            return json.load(f)["data"]
+    else:
+        print(f"File not found in {FOLDER_PATH}. Opening {DEFAULT_FILE}.")
+        with open(FOLDER_PATH+DEFAULT_FILE) as f:
+            return json.load(f)["data"]
+
 
 
 def parse_puzzle(entry: dict):
