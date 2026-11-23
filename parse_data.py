@@ -1,6 +1,8 @@
 import json
 
-def load_data(filename="Nonogram_dataset_000.json") -> dict:
+DATA_FOLDER = "data/"
+
+def load_data(filename=f"{DATA_FOLDER}Nonogram_dataset_000.json") -> dict:
     with open(filename) as f:
         return json.load(f)["data"]
 
@@ -22,7 +24,7 @@ def parse_puzzle(entry: dict):
 
 def main():
     data = load_data()
-    parse_puzzle(data["396_20x20"])
+    print(parse_puzzle(data["396_20x20"]))
 
 
 if __name__ == "__main__":
