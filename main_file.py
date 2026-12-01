@@ -2,17 +2,16 @@ import parse_data
 import pulp as plp
 
 def get_puzzle(filename=None, puzzle_name=None):
-    filename = None
     data = parse_data.load_data(filename)
     puzzle_names = list(data.keys())
     if puzzle_name in data: # does not check if the puzzle DNE
+        print(f"Nonogram found. Opening {puzzle_name}.")
         return parse_data.parse_puzzle(data[puzzle_name])
     else:
-        print(f"Nonogram not found. Opening {puzzle_names[0]}")
+        print(f"Nonogram not found. Opening {puzzle_names[0]}.")
         return parse_data.parse_puzzle(data[puzzle_names[0]])
 
-def solve():
-    n_rows, n_cols, row_constraints, col_constraints = get_puzzle()
+def solve(n_rows, n_cols, row_constraints, col_constraints):
     rows, cols = range(n_rows), range(n_cols)
     prob = plp.LpProblem("prob", plp.LpMaximize)
     x = prob.add_variable_dict("x", (rows, cols), 0, 1, plp.LpBinary)
@@ -135,6 +134,11 @@ def solve():
     for r in range(n_rows):
         print(out[r])
 
-    
-solve()
+
+def main():
+    n_rows, n_cols, row_constraints, col_constraints = get_puzzle(filename="Nonogram_dataset_000.json", puzzle_name="1595_20x20")
+    solve(n_rows, n_cols, row_constraints, col_constraints)
+
+if __name__ == "__main__":
+    main()
 
