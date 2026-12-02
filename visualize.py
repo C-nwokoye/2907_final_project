@@ -30,4 +30,5 @@ def plot(end):
         ax.grid(which="minor", color="gray", linewidth=0.5)
 
     fig.tight_layout()
+    plt.savefig("plot.png", dpi=150)
     plt.show()

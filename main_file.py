@@ -1,4 +1,5 @@
 import parse_data
+import visualize
 import pulp as plp
 
 def get_puzzle(filename=None, puzzle_name=None):
@@ -97,13 +98,17 @@ def solve(n_rows, n_cols, row_constraints, col_constraints):
         for c in range(n_cols):
             if plp.value(x[r,c]) > 0.6: out[r][c] = 1
 
-    for r in range(n_rows):
-        print(out[r])
+    return out
+
+    # for r in range(n_rows):
+    #     print(out[r])
 
 
 def main():
     n_rows, n_cols, row_constraints, col_constraints = get_puzzle(filename="Nonogram_dataset_000.json", puzzle_name="1595_20x20")
-    solve(n_rows, n_cols, row_constraints, col_constraints)
+    res = solve(n_rows, n_cols, row_constraints, col_constraints)
+    visualize.plot(res)
+    
 
 if __name__ == "__main__":
     main()
