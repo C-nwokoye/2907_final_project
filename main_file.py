@@ -16,8 +16,6 @@ def solve(n_rows, n_cols, row_constraints, col_constraints):
     prob = plp.LpProblem("prob", plp.LpMaximize)
     x = prob.add_variable_dict("x", (rows, cols), 0, 1, plp.LpBinary)
     # if x[row, col] == 1, then the square should be filled in. else left empty
-    sr = prob.add_variable_dict("sr", (rows, cols), 0, 1, plp.LpBinary)
-    sc = prob.add_variable_dict("sc", (rows, cols), 0, 1, plp.LpBinary)
 
     # if s[row, col] == 1, that means it is the start of one of the blocks of filled in squares
     yr = {} # yr[(r, i, j)] means that in row r, block i (from constraints, 0-indexed), begins at column j
@@ -26,42 +24,10 @@ def solve(n_rows, n_cols, row_constraints, col_constraints):
     for row, constraint in enumerate(row_constraints):
         prob += plp.lpSum(x[row, col] for col in cols) == sum(constraint) 
         # total num of tiles filled in per row constraint
-        if constraint != (0,):
-            prob += plp.lpSum(sr[row, col] for col in cols) == len(constraint)
     
     for col, constraint in enumerate(col_constraints):
         prob += plp.lpSum(x[row, col] for row in rows) == sum(constraint)
         # total num of tiles filled in per column constraint
-        if constraint != (0,):
-            prob += plp.lpSum(sc[row, col] for row in rows) == len(constraint)
-
-
-    # checks number of blocks in each row
-    for r in range(n_rows):
-        for c in range(n_cols):
-            prob += sr[r,c] <= x[r,c]
-            if c == 0:
-                prob += sr[r,c] == x[r,c] # if leftmost column
-            else:
-                # if column to the left is 1, this column cannot be a start
-                prob += sr[r,c] <= 1 - x[r,c-1]
-
-                # if this cell is filled and the previous is not, must be a start
-                prob += sr[r,c] >= x[r,c] - x[r,c-1]
-                # the condition of both cells being 1 is caught by the previous constraint
-
-    # checks number of blocks in each column
-    for r in range(n_rows):
-        for c in range(n_cols):
-            prob += sc[r,c] <= x[r,c]
-            if r == 0:
-                prob += sc[r,c] == x[r,c] # if top row
-            else:
-                # if column to the left is 1, this column cannot be a start
-                prob += sc[r,c] <= 1 - x[r-1,c]
-
-                # if this cell is filled and the above is not, must be a start
-                prob += sc[r,c] >= x[r,c] - x[r-1,c]
 
     for row in range(n_rows):
         constraint = row_constraints[row]
