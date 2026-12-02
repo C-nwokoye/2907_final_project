@@ -25,6 +25,7 @@ def plot(end):
 
         ax.xaxis.tick_top()
         ax.tick_params(length=0)
+
         ax.set_xticks(np.arange(-0.5, m.shape[1]), minor=True)
         ax.set_yticks(np.arange(-0.5, m.shape[0]), minor=True)
         ax.grid(which="minor", color="gray", linewidth=0.5)
