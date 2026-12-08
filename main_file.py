@@ -22,14 +22,6 @@ def solve(n_rows, n_cols, row_constraints, col_constraints):
     yr = {} # yr[(r, i, j)] means that in row r, block i (from constraints, 0-indexed), begins at column j
     yc = {} # yc[(c, i, j)] means that in column c, block i (from constraints, 0-indexed), begins at column j
 
-    for row, constraint in enumerate(row_constraints):
-        prob += plp.lpSum(x[row, col] for col in cols) == sum(constraint) 
-        # total num of tiles filled in per row constraint
-    
-    for col, constraint in enumerate(col_constraints):
-        prob += plp.lpSum(x[row, col] for row in rows) == sum(constraint)
-        # total num of tiles filled in per column constraint
-
     for row in range(n_rows):
         constraint = row_constraints[row]
         # constraint is a tuple of some arbitrary length (x,x,x,x)
